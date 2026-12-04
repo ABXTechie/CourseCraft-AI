@@ -1,0 +1,39 @@
+# Render Blueprint for the CourseCraft AI backend.
+# In Render: New > Blueprint > pick this repository. Values marked
+# "sync: false" are secrets you type into the Render dashboard; they are
+# never stored in this file or in the repository.
+services:
+  - type: web
+    name: coursecraft-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      # Secrets / per-deployment values - set in the Render dashboard
+      - key: MONGO_URI
+        sync: false
+      - key: CLIENT_URL # the Vercel URL, e.g. https://coursecraft-ai.vercel.app
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      # LLM configuration
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: LLM_FALLBACK_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LLM_TIMEOUT_MS
+        value: "60000"
