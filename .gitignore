@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Secrets - only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+coverage/
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor / local tooling
+.vscode/
+.idea/
+.claude/

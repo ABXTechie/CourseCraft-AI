@@ -1,0 +1,25 @@
+{
+  "name": "coursecraft-server",
+  "version": "1.0.0",
+  "description": "CourseCraft AI backend - Express + MongoDB + LLM course generation",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.3"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "test": "node --test --experimental-test-module-mocks --no-warnings \"tests/*.test.js\"",
+    "test:live": "node --env-file=.env --test --no-warnings tests/live/liveGeneration.smoke.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@google/genai": "^3.7.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "mongoose": "^9.13.2"
+  }
+}
